@@ -5,6 +5,7 @@ const path = require('node:path');
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 const PUBLIC_DIR = path.join(__dirname, 'public');
+const RECIPES_FILE = path.join(__dirname, 'data', 'recipes.json');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -27,6 +28,28 @@ const server = http.createServer((req, res) => {
   }
 
   const urlPath = decodeURIComponent((req.url || '/').split('?')[0]);
+
+  // Read-only server-side recipe API
+  if (urlPath === '/api/recipes') {
+    fs.readFile(RECIPES_FILE, 'utf8', (err, data) => {
+      if (err) {
+        res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
+        res.end(JSON.stringify({ error: '无法读取菜谱数据' }));
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': 'application/json; charset=utf-8',
+        'Cache-Control': 'no-cache, must-revalidate',
+      });
+      if (req.method === 'HEAD') {
+        res.end();
+      } else {
+        res.end(data);
+      }
+    });
+    return;
+  }
+
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
   let filePath = path.join(PUBLIC_DIR, safePath === '/' ? 'index.html' : safePath);
 
@@ -38,7 +61,6 @@ const server = http.createServer((req, res) => {
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      // SPA fallback to index.html for unknown routes
       filePath = path.join(PUBLIC_DIR, 'index.html');
     }
 

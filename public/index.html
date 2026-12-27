@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>拾味集 · 家庭菜谱手账</title>
-  <meta name="description" content="拾味集是一款轻量、优雅的交互式家庭菜谱手账，支持智能搜索、份量自动换算、烹饪计时器、买菜清单与自定义菜谱收藏。" />
+  <meta name="description" content="拾味集是一款轻量、优雅的家庭菜谱浏览应用，支持智能搜索、份量自动换算、烹饪计时器与买菜清单。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=2" />
+  <link rel="stylesheet" href="/styles.css?v=3" />
 </head>
 <body>
   <header class="site-header">
@@ -26,14 +26,10 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
           <span>今天吃什么</span>
         </button>
-        <button type="button" class="btn btn-ghost" id="btn-open-shopping" aria-label="打开买菜清单">
+        <button type="button" class="btn btn-primary" id="btn-open-shopping" aria-label="打开买菜清单">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span>买菜清单</span>
           <span class="badge-count" id="shopping-count" hidden>0</span>
-        </button>
-        <button type="button" class="btn btn-primary" id="btn-open-create">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          <span>记录菜谱</span>
         </button>
       </nav>
     </div>
@@ -55,34 +51,34 @@
               type="search"
               id="search-input"
               class="search-input"
-              placeholder="搜菜名或食材，如：番茄、鲈鱼、五花肉、葱油..."
+              placeholder="搜菜名或食材，如：银耳、番茄、鲈鱼、五花肉..."
               autocomplete="off"
             />
             <button type="button" class="search-clear" id="btn-clear-search" hidden aria-label="清空搜索">×</button>
           </div>
           <div class="quick-tags" aria-label="热门食材快捷搜索">
             <span class="quick-tags-label">常用食材：</span>
+            <button type="button" class="quick-tag" data-query="银耳">银耳</button>
             <button type="button" class="quick-tag" data-query="番茄">番茄</button>
             <button type="button" class="quick-tag" data-query="鸡蛋">鸡蛋</button>
             <button type="button" class="quick-tag" data-query="鸡">鸡肉</button>
             <button type="button" class="quick-tag" data-query="鲈鱼">鲈鱼</button>
-            <button type="button" class="quick-tag" data-query="面">面食</button>
           </div>
         </div>
 
         <article class="hero-spotlight" id="hero-spotlight" tabindex="0" role="button" aria-label="查看今日推荐菜谱">
           <div class="spotlight-image-wrap">
-            <img id="spotlight-img" src="/images/braised-pork.jpg" alt="秘制琥珀红烧肉" />
+            <img id="spotlight-img" src="/images/tremella-lotus-soup.jpg" alt="红枣银耳莲子粥" />
             <span class="spotlight-tag">今日推荐</span>
           </div>
           <div class="spotlight-body">
             <div class="spotlight-meta">
-              <span id="spotlight-cat">家常硬菜</span>
+              <span id="spotlight-cat">甜品轻食</span>
               <span aria-hidden="true">·</span>
-              <span id="spotlight-time">55 分钟</span>
+              <span id="spotlight-time">90 分钟</span>
             </div>
-            <h2 class="spotlight-title" id="spotlight-title">秘制琥珀红烧肉</h2>
-            <p class="spotlight-summary" id="spotlight-summary">冰糖慢炒琥珀糖色，肥而不腻、入口即化的经典砂锅红烧肉。</p>
+            <h2 class="spotlight-title" id="spotlight-title">红枣银耳莲子粥</h2>
+            <p class="spotlight-summary" id="spotlight-summary">温润清甜的家常私房银耳莲子粥，红枣香甜、银耳出胶软糯。</p>
           </div>
         </article>
       </div>
@@ -112,7 +108,7 @@
               <option value="30">30 分钟以内</option>
               <option value="60">慢炖好味 (30分钟+)</option>
             </select>
-            <span class="result-count" id="result-count">共 6 道菜谱</span>
+            <span class="result-count" id="result-count">正在加载菜谱...</span>
           </div>
         </div>
 
@@ -120,7 +116,7 @@
 
         <div class="empty-state" id="empty-state" hidden>
           <p class="empty-title">没有找到匹配的菜谱</p>
-          <p class="empty-desc">试试更换搜索词、切换分类，或者自己记录一道拿手好菜。</p>
+          <p class="empty-desc">试试更换搜索词或切换分类查看其他菜谱。</p>
           <button type="button" class="btn btn-secondary" id="btn-reset-filters">重置筛选条件</button>
         </div>
       </div>
@@ -130,7 +126,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <p>拾味集 · 记录每一顿认真对待的家常饭</p>
-      <p class="footer-note">所有收藏、自定义菜谱与买菜清单均保存在当前浏览器中</p>
+      <p class="footer-note">菜谱内容由服务端统一维护</p>
     </div>
   </footer>
 
@@ -145,7 +141,7 @@
     <button type="button" class="timer-btn timer-btn-close" id="btn-timer-stop" aria-label="关闭计时器">×</button>
   </div>
 
-  <!-- Recipe Detail Modal -->
+  <!-- Recipe Detail Modal (Read-only) -->
   <div class="modal-backdrop" id="recipe-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-recipe-title">
     <div class="modal-panel recipe-detail-panel">
       <button type="button" class="modal-close" id="btn-close-detail" aria-label="关闭菜谱详情">×</button>
@@ -209,88 +205,7 @@
             </div>
           </section>
         </div>
-
-        <div class="detail-footer" id="detail-custom-actions" hidden>
-          <button type="button" class="btn btn-danger-ghost" id="btn-delete-recipe">删除此自定义菜谱</button>
-        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Create Recipe Modal -->
-  <div class="modal-backdrop" id="create-modal" hidden role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
-    <div class="modal-panel create-panel">
-      <button type="button" class="modal-close" id="btn-close-create" aria-label="关闭新建菜谱弹窗">×</button>
-      <div class="create-header">
-        <h2 id="create-modal-title">记录新菜谱</h2>
-        <p>将你的拿手好菜保存到本地手账，随时查看与换算份量</p>
-      </div>
-      <form id="create-recipe-form" class="create-form">
-        <div class="form-row">
-          <div class="form-group">
-            <label for="input-title">菜谱名称 *</label>
-            <input type="text" id="input-title" required placeholder="例如：蒜蓉粉丝蒸虾" maxlength="40" />
-          </div>
-          <div class="form-group">
-            <label for="input-category">分类 *</label>
-            <select id="input-category" required>
-              <option value="家常快手">家常快手</option>
-              <option value="暖心汤煲">暖心汤煲</option>
-              <option value="面食主食">面食主食</option>
-              <option value="甜品轻食">甜品轻食</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="input-desc">一句话简介 *</label>
-          <input type="text" id="input-desc" required placeholder="描述这道菜的风味特点..." maxlength="80" />
-        </div>
-
-        <div class="form-row form-row-3">
-          <div class="form-group">
-            <label for="input-time">耗时（分钟）*</label>
-            <input type="number" id="input-time" required min="3" max="300" value="20" />
-          </div>
-          <div class="form-group">
-            <label for="input-servings">默认份量（人份）*</label>
-            <input type="number" id="input-servings" required min="1" max="12" value="2" />
-          </div>
-          <div class="form-group">
-            <label for="input-difficulty">难度</label>
-            <select id="input-difficulty">
-              <option value="新手友好">新手友好</option>
-              <option value="家常进阶">家常进阶</option>
-              <option value="功夫慢做">功夫慢做</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label>选择封面风格</label>
-          <div class="cover-picker" id="cover-picker"></div>
-        </div>
-
-        <div class="form-group">
-          <label for="input-ingredients">食材清单（每行一项，格式：食材名 数量 单位，如：鲜虾 300 克）*</label>
-          <textarea id="input-ingredients" rows="4" required placeholder="鲜虾 300 克&#10;龙口粉丝 1 把&#10;大蒜 1 头&#10;生抽 2 勺"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="input-steps">烹饪步骤（每行一步）*</label>
-          <textarea id="input-steps" rows="4" required placeholder="粉丝提前用温水泡软，铺在盘底。&#10;鲜虾开背去虾线，整齐码放在粉丝上。&#10;铺上炒香的金银蒜蓉，水开后大火蒸 6 分钟即可。"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="input-tip">小贴士（可选）</label>
-          <input type="text" id="input-tip" placeholder="例如：蒸的时间不要过长，保持虾肉弹嫩" maxlength="120" />
-        </div>
-
-        <div class="form-actions">
-          <button type="button" class="btn btn-secondary" id="btn-cancel-create">取消</button>
-          <button type="submit" class="btn btn-primary">保存菜谱</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -305,17 +220,11 @@
         <button type="button" class="modal-close drawer-close" id="btn-close-shopping" aria-label="关闭买菜清单">×</button>
       </div>
 
-      <form class="shopping-add-form" id="shopping-add-form">
-        <label for="shopping-new-item" class="sr-only">手动添加食材</label>
-        <input type="text" id="shopping-new-item" placeholder="手动添加食材，如：香菜 1 把..." maxlength="50" />
-        <button type="submit" class="btn btn-primary btn-sm">添加</button>
-      </form>
-
       <div class="drawer-body">
         <ul class="shopping-list" id="shopping-list"></ul>
         <div class="shopping-empty" id="shopping-empty" hidden>
           <p>清单还是空的</p>
-          <span>打开任意菜谱点击「加入买菜清单」，或在上方手动添加。</span>
+          <span>打开任意菜谱点击「加入买菜清单」即可整理采购项。</span>
         </div>
       </div>
 
@@ -329,6 +238,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="/app.js?v=2"></script>
+  <script src="/app.js?v=3"></script>
 </body>
 </html>
