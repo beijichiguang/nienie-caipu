@@ -8,6 +8,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const RECIPES_FILE = path.join(__dirname, 'data', 'recipes.json');
+const INDEX_FILE = path.join(PUBLIC_DIR, 'index.html');
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
@@ -76,6 +77,44 @@ function sendBuffer(req, res, data, ext, cacheControl) {
   res.end(req.method === 'HEAD' ? undefined : data);
 }
 
+// Inline initial recipes + preload first-screen thumbnails into index.html to eliminate client waterfall
+function serveIndexHtml(req, res) {
+  fs.readFile(INDEX_FILE, 'utf8', (htmlErr, html) => {
+    if (htmlErr) {
+      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Not Found');
+      return;
+    }
+    fs.readFile(RECIPES_FILE, 'utf8', (recErr, recipesRaw) => {
+      let out = html;
+      if (!recErr) {
+        try {
+          const parsed = JSON.parse(recipesRaw);
+          if (Array.isArray(parsed)) {
+            const preloadLinks = parsed
+              .slice(0, 4)
+              .map((r) => r.thumb || r.image)
+              .filter(Boolean)
+              .map((href) => `  <link rel="preload" as="image" href="${href}" fetchpriority="high" />`)
+              .join('\n');
+            if (preloadLinks) {
+              out = out.replace('</head>', `${preloadLinks}\n</head>`);
+            }
+            const safeJson = JSON.stringify(parsed).replace(/</g, '\\u003c');
+            out = out.replace(
+              '<script src="/app.js',
+              `<script>window.__INITIAL_RECIPES__=${safeJson};</script>\n  <script src="/app.js`
+            );
+          }
+        } catch {
+          // Fall back to plain HTML if JSON parse fails
+        }
+      }
+      sendBuffer(req, res, Buffer.from(out, 'utf8'), '.html', 'no-cache, must-revalidate');
+    });
+  });
+}
+
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -99,8 +138,12 @@ const server = http.createServer((req, res) => {
   }
 
   const safePath = path.normalize(urlPath).replace(/^(\.\.[/\\])+/, '');
-  let filePath = path.join(PUBLIC_DIR, safePath === '/' ? 'index.html' : safePath);
+  if (safePath === '/' || safePath === '/index.html') {
+    serveIndexHtml(req, res);
+    return;
+  }
 
+  const filePath = path.join(PUBLIC_DIR, safePath);
   if (!filePath.startsWith(PUBLIC_DIR)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
     res.end('Forbidden');
@@ -109,7 +152,8 @@ const server = http.createServer((req, res) => {
 
   fs.stat(filePath, (err, stats) => {
     if (err || !stats.isFile()) {
-      filePath = path.join(PUBLIC_DIR, 'index.html');
+      serveIndexHtml(req, res);
+      return;
     }
 
     const ext = path.extname(filePath).toLowerCase();

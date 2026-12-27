@@ -2,14 +2,14 @@
   'use strict';
 
   const STORAGE_KEYS = {
-    FAVORITES: 'shiwei_favorites_v1',
     SHOPPING: 'shiwei_shopping_v1',
   };
 
-  // State (recipes are loaded read-only from server GET /api/recipes)
+  const FUZZY_UNITS = new Set(['适量', '少许', '几滴', '按个人爱好添加']);
+
+  // State (recipes are loaded read-only from server)
   const state = {
     recipes: [],
-    favorites: new Set(loadJSON(STORAGE_KEYS.FAVORITES, [])),
     shoppingList: loadJSON(STORAGE_KEYS.SHOPPING, []),
     searchQuery: '',
     category: '全部',
@@ -21,13 +21,10 @@
     lightboxIndex: 0,
     checkedIngredients: new Set(),
     completedSteps: new Set(),
-    timer: {
-      intervalId: null,
-      remainingSec: 0,
-      paused: false,
-      label: '',
-    },
   };
+
+  // Track modal history stack so mobile Back button returns to homepage instead of exiting
+  let historyDepth = 0;
 
   // DOM References
   const el = {
@@ -36,7 +33,6 @@
     categoryPills: document.getElementById('category-pills'),
     timeFilter: document.getElementById('time-filter'),
     resultCount: document.getElementById('result-count'),
-    favCount: document.getElementById('fav-count'),
     shoppingCount: document.getElementById('shopping-count'),
     recipeGrid: document.getElementById('recipe-grid'),
     emptyState: document.getElementById('empty-state'),
@@ -51,7 +47,6 @@
     detailHeroCounter: document.getElementById('detail-hero-counter'),
     detailHeroDots: document.getElementById('detail-hero-dots'),
     detailCategory: document.getElementById('detail-category'),
-    detailFavBtn: document.getElementById('detail-fav-btn'),
     detailTitle: document.getElementById('modal-recipe-title'),
     detailDesc: document.getElementById('detail-desc'),
     detailTime: document.getElementById('detail-time'),
@@ -83,12 +78,6 @@
     shoppingEmpty: document.getElementById('shopping-empty'),
     btnClearChecked: document.getElementById('btn-clear-checked'),
     btnClearAllShopping: document.getElementById('btn-clear-all-shopping'),
-    // Timer & Toast
-    floatingTimer: document.getElementById('floating-timer'),
-    floatingTimerLabel: document.getElementById('floating-timer-label'),
-    floatingTimerClock: document.getElementById('floating-timer-clock'),
-    btnTimerToggle: document.getElementById('btn-timer-toggle'),
-    btnTimerStop: document.getElementById('btn-timer-stop'),
     toast: document.getElementById('toast'),
   };
 
@@ -121,6 +110,13 @@
     return String(rounded);
   }
 
+  function formatScaledIngredient(item, ratio) {
+    if (!item.amount || FUZZY_UNITS.has(String(item.unit || '').trim())) {
+      return item.unit || '适量';
+    }
+    return `${formatAmount(item.amount * ratio)} ${item.unit}`.trim();
+  }
+
   let toastTimer = null;
   function showToast(message) {
     el.toast.textContent = message;
@@ -128,7 +124,7 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => {
       el.toast.hidden = true;
-    }, 2400);
+    }, 2200);
   }
 
   function escapeHtml(str) {
@@ -139,13 +135,28 @@
       .replace(/"/g, '&quot;');
   }
 
+  function pushOverlayHistory(layer) {
+    try {
+      history.pushState({ overlay: layer, depth: historyDepth + 1 }, '');
+      historyDepth += 1;
+    } catch {
+      // Ignore history API restrictions
+    }
+  }
+
+  function popOverlayHistory() {
+    if (historyDepth > 0) {
+      history.back();
+      return true;
+    }
+    return false;
+  }
+
   // Filter & Render Grid
   function getFilteredRecipes() {
     const q = state.searchQuery.trim().toLowerCase();
     return state.recipes.filter((recipe) => {
-      if (state.category === '我的收藏') {
-        if (!state.favorites.has(recipe.id)) return false;
-      } else if (state.category !== '全部' && recipe.category !== state.category) {
+      if (state.category !== '全部' && recipe.category !== state.category) {
         return false;
       }
 
@@ -180,7 +191,6 @@
   function renderGrid() {
     const list = getFilteredRecipes();
     el.resultCount.textContent = `共 ${list.length} 道`;
-    el.favCount.textContent = String(state.favorites.size);
 
     if (list.length === 0) {
       el.recipeGrid.innerHTML = '';
@@ -190,11 +200,11 @@
 
     el.emptyState.hidden = true;
     el.recipeGrid.innerHTML = list
-      .map((recipe) => {
-        const isFav = state.favorites.has(recipe.id);
+      .map((recipe, idx) => {
         const thumbSrc = recipe.thumb || recipe.image;
         const hdSrc = recipe.image;
         const ingPreview = formatIngredientPreview(recipe.ingredients);
+        const eagerAttrs = idx < 4 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
         return `
         <article class="recipe-card" data-id="${recipe.id}" tabindex="0" role="button" aria-label="查看${escapeHtml(recipe.title)}菜谱">
           <div class="card-media">
@@ -205,18 +215,10 @@
               alt="${escapeHtml(recipe.title)}"
               width="640"
               height="480"
-              loading="lazy"
+              ${eagerAttrs}
               decoding="async"
             />
             <span class="card-cat">${escapeHtml(recipe.category)}</span>
-            <button
-              type="button"
-              class="card-fav ${isFav ? 'is-fav' : ''}"
-              data-fav-id="${recipe.id}"
-              aria-label="${isFav ? '取消收藏' : '收藏'}${escapeHtml(recipe.title)}"
-            >
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-            </button>
           </div>
           <div class="card-body">
             <div class="card-head">
@@ -232,22 +234,6 @@
       `;
       })
       .join('');
-  }
-
-  // Favorites
-  function toggleFavorite(id) {
-    if (state.favorites.has(id)) {
-      state.favorites.delete(id);
-      showToast('已取消收藏');
-    } else {
-      state.favorites.add(id);
-      showToast('已加入我的收藏');
-    }
-    saveJSON(STORAGE_KEYS.FAVORITES, [...state.favorites]);
-    renderGrid();
-    if (state.activeRecipeId === id) {
-      el.detailFavBtn.classList.toggle('is-fav', state.favorites.has(id));
-    }
   }
 
   function getRecipePhotos(recipe) {
@@ -284,9 +270,13 @@
   function openLightbox(idx) {
     const total = state.activePhotos.length;
     if (total === 0) return;
+    const wasHidden = el.lightboxModal.hidden;
     state.lightboxIndex = ((idx % total) + total) % total;
     renderLightbox();
     el.lightboxModal.hidden = false;
+    if (wasHidden) {
+      pushOverlayHistory('lightbox');
+    }
   }
 
   function renderLightbox() {
@@ -303,8 +293,13 @@
     el.btnLightboxNext.hidden = total <= 1;
   }
 
-  function closeLightbox() {
+  function hideLightboxDOM() {
     el.lightboxModal.hidden = true;
+  }
+
+  function closeLightbox() {
+    if (el.lightboxModal.hidden) return;
+    if (!popOverlayHistory()) hideLightboxDOM();
   }
 
   // Detail Modal
@@ -312,6 +307,7 @@
     const recipe = findRecipe(id);
     if (!recipe) return;
 
+    const wasHidden = el.recipeModal.hidden;
     state.activeRecipeId = id;
     state.activeServings = recipe.servings;
     state.activePhotos = getRecipePhotos(recipe);
@@ -351,7 +347,6 @@
     el.detailTime.textContent = `${recipe.time} 分钟`;
     el.detailDifficulty.textContent = recipe.difficulty;
     el.detailCalories.textContent = recipe.calories || '约 300 kcal';
-    el.detailFavBtn.classList.toggle('is-fav', state.favorites.has(id));
 
     if (recipe.tip) {
       el.detailTip.textContent = recipe.tip;
@@ -380,12 +375,23 @@
     renderDetailBody(recipe);
     el.recipeModal.hidden = false;
     document.body.style.overflow = 'hidden';
+
+    if (wasHidden) {
+      pushOverlayHistory('detail');
+    }
+  }
+
+  function hideDetailDOM() {
+    el.recipeModal.hidden = true;
+    state.activeRecipeId = null;
+    if (el.shoppingDrawer.hidden) {
+      document.body.style.overflow = '';
+    }
   }
 
   function closeRecipeDetail() {
-    el.recipeModal.hidden = true;
-    state.activeRecipeId = null;
-    document.body.style.overflow = '';
+    if (el.recipeModal.hidden) return;
+    if (!popOverlayHistory()) hideDetailDOM();
   }
 
   function renderDetailBody(recipe) {
@@ -395,7 +401,7 @@
     el.detailIngredientsList.innerHTML = recipe.ingredients
       .map((item, idx) => {
         const checked = state.checkedIngredients.has(idx);
-        const scaled = item.amount ? `${formatAmount(item.amount * ratio)} ${item.unit}` : item.unit;
+        const scaled = formatScaledIngredient(item, ratio);
         return `
         <li class="ingredient-item ${checked ? 'checked' : ''}" data-ing-idx="${idx}">
           <div class="ingredient-left">
@@ -412,84 +418,16 @@
     el.detailStepsList.innerHTML = recipe.steps
       .map((step, idx) => {
         const done = state.completedSteps.has(idx);
-        const timerBtn =
-          step.timerMinutes > 0
-            ? `<button type="button" class="step-timer-btn" data-timer-min="${step.timerMinutes}" data-timer-label="${escapeHtml(recipe.title)} · 步骤${idx + 1}">⏱ 启动 ${step.timerMinutes} 分钟计时</button>`
-            : '';
         return `
         <li class="step-item ${done ? 'done' : ''}" data-step-idx="${idx}">
           <span class="step-num">${done ? '✓' : idx + 1}</span>
           <div class="step-body">
             <p class="step-text">${escapeHtml(step.text)}</p>
-            ${timerBtn}
           </div>
         </li>
       `;
       })
       .join('');
-  }
-
-  // Cooking Timer
-  function playTimerChime() {
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      const ctx = new AudioCtx();
-      [523.25, 659.25, 783.99].forEach((freq, i) => {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.12, ctx.currentTime + i * 0.18);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.18 + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime + i * 0.18);
-        osc.stop(ctx.currentTime + i * 0.18 + 0.36);
-      });
-    } catch {
-      // Ignore audio errors
-    }
-  }
-
-  function updateTimerDisplay() {
-    const mins = Math.floor(state.timer.remainingSec / 60);
-    const secs = state.timer.remainingSec % 60;
-    el.floatingTimerClock.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
-    el.floatingTimerLabel.textContent = state.timer.label;
-    el.btnTimerToggle.textContent = state.timer.paused ? '继续' : '暂停';
-    el.floatingTimer.classList.toggle('paused', state.timer.paused);
-  }
-
-  function startTimer(minutes, label) {
-    stopTimer(true);
-    state.timer.remainingSec = Math.max(1, Math.round(minutes * 60));
-    state.timer.paused = false;
-    state.timer.label = label;
-    el.floatingTimer.hidden = false;
-    updateTimerDisplay();
-
-    state.timer.intervalId = setInterval(() => {
-      if (state.timer.paused) return;
-      state.timer.remainingSec -= 1;
-      if (state.timer.remainingSec <= 0) {
-        stopTimer(true);
-        playTimerChime();
-        showToast(`⏰ 计时结束：${label}`);
-        return;
-      }
-      updateTimerDisplay();
-    }, 1000);
-    showToast(`已启动 ${minutes} 分钟倒计时`);
-  }
-
-  function stopTimer(silent = false) {
-    if (state.timer.intervalId) {
-      clearInterval(state.timer.intervalId);
-      state.timer.intervalId = null;
-    }
-    el.floatingTimer.hidden = true;
-    if (!silent) showToast('已关闭计时器');
   }
 
   // Shopping List
@@ -534,24 +472,72 @@
       return;
     }
 
+    let addedCount = 0;
     toAdd.forEach((item) => {
-      const qty = item.amount ? `${formatAmount(item.amount * ratio)}${item.unit}` : item.unit;
+      const qty = formatScaledIngredient(item, ratio);
       const text = `${item.name} ${qty}`.trim();
-      state.shoppingList.unshift({
-        id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-        text,
-        source: recipe.title,
-        checked: false,
-      });
+      const exists = state.shoppingList.some(
+        (existing) => !existing.checked && existing.source === recipe.title && existing.text === text
+      );
+      if (!exists) {
+        state.shoppingList.unshift({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+          text,
+          source: recipe.title,
+          checked: false,
+        });
+        addedCount += 1;
+      }
     });
+
+    if (addedCount === 0) {
+      showToast('这些食材已在买菜清单中');
+      return;
+    }
 
     saveJSON(STORAGE_KEYS.SHOPPING, state.shoppingList);
     renderShoppingList();
-    showToast(`已将 ${toAdd.length} 项食材加入买菜清单`);
+    showToast(`已将 ${addedCount} 项食材加入买菜清单`);
   }
 
-  // Load recipes from server
-  async function loadRecipesFromServer() {
+  function openShoppingDrawer() {
+    if (!el.shoppingDrawer.hidden) return;
+    el.shoppingDrawer.hidden = false;
+    document.body.style.overflow = 'hidden';
+    pushOverlayHistory('shopping');
+  }
+
+  function hideShoppingDOM() {
+    el.shoppingDrawer.hidden = true;
+    if (el.recipeModal.hidden) {
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeShoppingDrawer() {
+    if (el.shoppingDrawer.hidden) return;
+    if (!popOverlayHistory()) hideShoppingDOM();
+  }
+
+  // Handle mobile Back button (popstate): close topmost overlay cleanly without exiting site
+  window.addEventListener('popstate', () => {
+    historyDepth = Math.max(0, historyDepth - 1);
+    if (!el.lightboxModal.hidden) {
+      hideLightboxDOM();
+    } else if (!el.recipeModal.hidden) {
+      hideDetailDOM();
+    } else if (!el.shoppingDrawer.hidden) {
+      hideShoppingDOM();
+    }
+  });
+
+  // Load recipes: use SSR-inlined data immediately for zero-waterfall first paint
+  async function initRecipes() {
+    if (Array.isArray(window.__INITIAL_RECIPES__) && window.__INITIAL_RECIPES__.length > 0) {
+      state.recipes = window.__INITIAL_RECIPES__;
+      renderGrid();
+      return;
+    }
     try {
       const res = await fetch('/api/recipes', { cache: 'no-store' });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -622,12 +608,6 @@
   }
 
   el.recipeGrid.addEventListener('click', (e) => {
-    const favBtn = e.target.closest('[data-fav-id]');
-    if (favBtn) {
-      e.stopPropagation();
-      toggleFavorite(favBtn.dataset.favId);
-      return;
-    }
     const card = e.target.closest('.recipe-card');
     if (card) {
       openRecipeDetail(card.dataset.id);
@@ -637,7 +617,7 @@
   el.recipeGrid.addEventListener('keydown', (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
       const card = e.target.closest('.recipe-card');
-      if (card && !e.target.closest('button')) {
+      if (card) {
         e.preventDefault();
         openRecipeDetail(card.dataset.id);
       }
@@ -649,7 +629,7 @@
     const picked = state.recipes[Math.floor(Math.random() * state.recipes.length)];
     if (picked) {
       openRecipeDetail(picked.id);
-      showToast(`今日推荐：${picked.title}`);
+      showToast(`随机一菜：${picked.title}`);
     }
   });
 
@@ -657,10 +637,6 @@
   el.btnCloseDetail.addEventListener('click', closeRecipeDetail);
   el.recipeModal.addEventListener('click', (e) => {
     if (e.target === el.recipeModal) closeRecipeDetail();
-  });
-
-  el.detailFavBtn.addEventListener('click', () => {
-    if (state.activeRecipeId) toggleFavorite(state.activeRecipeId);
   });
 
   el.btnServingsDec.addEventListener('click', () => {
@@ -693,12 +669,6 @@
   });
 
   el.detailStepsList.addEventListener('click', (e) => {
-    const timerBtn = e.target.closest('.step-timer-btn');
-    if (timerBtn) {
-      e.stopPropagation();
-      startTimer(Number(timerBtn.dataset.timerMin), timerBtn.dataset.timerLabel);
-      return;
-    }
     const stepItem = e.target.closest('.step-item');
     if (!stepItem) return;
     const idx = Number(stepItem.dataset.stepIdx);
@@ -711,25 +681,8 @@
     if (recipe) renderDetailBody(recipe);
   });
 
-  // Timer controls
-  el.btnTimerToggle.addEventListener('click', () => {
-    state.timer.paused = !state.timer.paused;
-    updateTimerDisplay();
-  });
-
-  el.btnTimerStop.addEventListener('click', () => stopTimer(false));
-
   // Shopping drawer events
-  el.btnOpenShopping.addEventListener('click', () => {
-    el.shoppingDrawer.hidden = false;
-    document.body.style.overflow = 'hidden';
-  });
-
-  function closeShoppingDrawer() {
-    el.shoppingDrawer.hidden = true;
-    document.body.style.overflow = '';
-  }
-
+  el.btnOpenShopping.addEventListener('click', openShoppingDrawer);
   el.btnCloseShopping.addEventListener('click', closeShoppingDrawer);
   el.shoppingDrawer.addEventListener('click', (e) => {
     if (e.target === el.shoppingDrawer) closeShoppingDrawer();
@@ -853,5 +806,5 @@
 
   // Init
   renderShoppingList();
-  loadRecipesFromServer();
+  initRecipes();
 })();
