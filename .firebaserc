@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "polar-courage-ftpdm",
+    "production": "polar-courage-ftpdm"
+  }
+}

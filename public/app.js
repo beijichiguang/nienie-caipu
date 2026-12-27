@@ -8,6 +8,7 @@
   };
 
   const COVER_PRESETS = [
+    { label: '红枣银耳莲子粥', src: '/images/tremella-lotus-soup.jpg' },
     { label: '番茄滑蛋', src: '/images/tomato-egg.jpg' },
     { label: '琥珀红烧肉', src: '/images/braised-pork.jpg' },
     { label: '清蒸鲈鱼', src: '/images/steamed-bass.jpg' },
@@ -17,6 +18,31 @@
   ];
 
   const DEFAULT_RECIPES = [
+    {
+      id: 'tremella-lotus-porridge',
+      title: '红枣银耳莲子粥',
+      category: '甜品轻食',
+      time: 90,
+      difficulty: '新手友好',
+      servings: 3,
+      calories: '180 kcal',
+      image: '/images/tremella-lotus-soup.jpg',
+      desc: '温润清甜的家常私房银耳莲子粥，红枣香甜、银耳出胶软糯，慢火熬出满满一锅暖心好味。',
+      ingredients: [
+        { name: '红枣', amount: 8, unit: '个' },
+        { name: '莲子', amount: 15, unit: '颗' },
+        { name: '干银耳', amount: 1, unit: '小撮' },
+        { name: '枸杞', amount: 1, unit: '小把' },
+        { name: '冰糖（或白糖）', amount: 25, unit: '克' },
+      ],
+      steps: [
+        { text: '将红枣、莲子和一小撮银耳洗净备用。注意材料不要放太多，银耳煮出来分量会特别多。', timerMinutes: 0 },
+        { text: '锅中加入足量清水，放入红枣、莲子和银耳，大火烧开后转小火慢煮 60 分钟。', timerMinutes: 60 },
+        { text: '距离出锅提前半小时放入枸杞，继续小火慢炖 20 分钟。', timerMinutes: 20 },
+        { text: '提前 10 分钟放入冰糖煮至融化出胶即可关火；如果没有冰糖，可在出锅后放白糖拌匀享用。', timerMinutes: 10 },
+      ],
+      tip: '红枣七八个、莲子十几个、银耳一小撮就够煮出满满一锅，切忌材料放太多；没有冰糖的话出锅再放白糖味道一样清甜。',
+    },
     {
       id: 'tomato-egg',
       title: '沙瓤番茄滑炒蛋',
