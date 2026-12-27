@@ -16,6 +16,9 @@
     timeFilter: 'all',
     activeRecipeId: null,
     activeServings: 2,
+    activePhotos: [],
+    heroIndex: 0,
+    lightboxIndex: 0,
     checkedIngredients: new Set(),
     completedSteps: new Set(),
     timer: {
@@ -42,7 +45,11 @@
     // Detail modal
     recipeModal: document.getElementById('recipe-modal'),
     btnCloseDetail: document.getElementById('btn-close-detail'),
-    detailImg: document.getElementById('detail-img'),
+    detailHeroTrack: document.getElementById('detail-hero-track'),
+    btnHeroPrev: document.getElementById('btn-hero-prev'),
+    btnHeroNext: document.getElementById('btn-hero-next'),
+    detailHeroCounter: document.getElementById('detail-hero-counter'),
+    detailHeroDots: document.getElementById('detail-hero-dots'),
     detailCategory: document.getElementById('detail-category'),
     detailFavBtn: document.getElementById('detail-fav-btn'),
     detailTitle: document.getElementById('modal-recipe-title'),
@@ -61,6 +68,13 @@
     detailTip: document.getElementById('detail-tip'),
     detailGallerySection: document.getElementById('detail-gallery-section'),
     detailGallery: document.getElementById('detail-gallery'),
+    // Lightbox
+    lightboxModal: document.getElementById('lightbox-modal'),
+    lightboxImg: document.getElementById('lightbox-img'),
+    lightboxCaption: document.getElementById('lightbox-caption'),
+    btnLightboxClose: document.getElementById('btn-lightbox-close'),
+    btnLightboxPrev: document.getElementById('btn-lightbox-prev'),
+    btnLightboxNext: document.getElementById('btn-lightbox-next'),
     // Shopping drawer
     shoppingDrawer: document.getElementById('shopping-drawer'),
     btnOpenShopping: document.getElementById('btn-open-shopping'),
@@ -227,6 +241,63 @@
     }
   }
 
+  function getRecipePhotos(recipe) {
+    if (Array.isArray(recipe.gallery) && recipe.gallery.length > 0) {
+      return recipe.gallery;
+    }
+    return [{ label: recipe.title, src: recipe.image }];
+  }
+
+  function updateHeroIndicator(idx) {
+    const total = state.activePhotos.length;
+    state.heroIndex = Math.max(0, Math.min(idx, total - 1));
+    if (total > 1) {
+      const current = state.activePhotos[state.heroIndex];
+      el.detailHeroCounter.textContent = `${state.heroIndex + 1} / ${total}${current.label ? ' · ' + current.label : ''}`;
+      el.detailHeroDots.querySelectorAll('.hero-dot').forEach((dot, i) => {
+        dot.classList.toggle('active', i === state.heroIndex);
+      });
+    }
+  }
+
+  function scrollHeroTo(idx) {
+    const total = state.activePhotos.length;
+    if (total <= 1) return;
+    const target = ((idx % total) + total) % total;
+    el.detailHeroTrack.scrollTo({
+      left: target * el.detailHeroTrack.clientWidth,
+      behavior: 'smooth',
+    });
+    updateHeroIndicator(target);
+  }
+
+  // Lightbox Viewer
+  function openLightbox(idx) {
+    const total = state.activePhotos.length;
+    if (total === 0) return;
+    state.lightboxIndex = ((idx % total) + total) % total;
+    renderLightbox();
+    el.lightboxModal.hidden = false;
+  }
+
+  function renderLightbox() {
+    const total = state.activePhotos.length;
+    const photo = state.activePhotos[state.lightboxIndex];
+    if (!photo) return;
+    el.lightboxImg.src = photo.src;
+    el.lightboxImg.alt = photo.label || '';
+    el.lightboxCaption.textContent =
+      total > 1
+        ? `${state.lightboxIndex + 1} / ${total}${photo.label ? ' · ' + photo.label : ''}`
+        : photo.label || '';
+    el.btnLightboxPrev.hidden = total <= 1;
+    el.btnLightboxNext.hidden = total <= 1;
+  }
+
+  function closeLightbox() {
+    el.lightboxModal.hidden = true;
+  }
+
   // Detail Modal
   function openRecipeDetail(id) {
     const recipe = findRecipe(id);
@@ -234,11 +305,37 @@
 
     state.activeRecipeId = id;
     state.activeServings = recipe.servings;
+    state.activePhotos = getRecipePhotos(recipe);
+    state.heroIndex = 0;
     state.checkedIngredients = new Set();
     state.completedSteps = new Set();
 
-    el.detailImg.src = recipe.image;
-    el.detailImg.alt = recipe.title;
+    // Render top swipeable hero carousel
+    const multi = state.activePhotos.length > 1;
+    el.detailHeroTrack.innerHTML = state.activePhotos
+      .map(
+        (photo, idx) => `
+        <div class="hero-slide" data-photo-idx="${idx}" title="点击查看大图">
+          <img src="${photo.src}" alt="${escapeHtml(recipe.title)} - ${escapeHtml(photo.label || '')}" decoding="async" />
+        </div>
+      `
+      )
+      .join('');
+    el.detailHeroTrack.scrollLeft = 0;
+    el.btnHeroPrev.hidden = !multi;
+    el.btnHeroNext.hidden = !multi;
+    el.detailHeroCounter.hidden = !multi;
+    el.detailHeroDots.hidden = !multi;
+    if (multi) {
+      el.detailHeroDots.innerHTML = state.activePhotos
+        .map(
+          (_, idx) =>
+            `<button type="button" class="hero-dot ${idx === 0 ? 'active' : ''}" data-dot-idx="${idx}" aria-label="切换到第 ${idx + 1} 张图片"></button>`
+        )
+        .join('');
+      updateHeroIndicator(0);
+    }
+
     el.detailCategory.textContent = recipe.category;
     el.detailTitle.textContent = recipe.title;
     el.detailDesc.textContent = recipe.desc;
@@ -257,10 +354,10 @@
     if (Array.isArray(recipe.gallery) && recipe.gallery.length > 0) {
       el.detailGallery.innerHTML = recipe.gallery
         .map(
-          (photo) => `
-          <figure class="gallery-card">
+          (photo, idx) => `
+          <figure class="gallery-card" data-photo-idx="${idx}" tabindex="0" role="button" aria-label="查看大图：${escapeHtml(photo.label)}">
             <img src="${photo.src}" alt="${escapeHtml(recipe.title)} - ${escapeHtml(photo.label)}" loading="lazy" decoding="async" />
-            <figcaption>${escapeHtml(photo.label)}</figcaption>
+            <figcaption>${escapeHtml(photo.label)} · 点击查看大图</figcaption>
           </figure>
         `
         )
@@ -666,8 +763,81 @@
     showToast('已清空买菜清单');
   });
 
-  // Keyboard Escape
+  // Hero carousel & gallery lightbox events
+  let heroScrollTimer = null;
+  el.detailHeroTrack.addEventListener('scroll', () => {
+    clearTimeout(heroScrollTimer);
+    heroScrollTimer = setTimeout(() => {
+      const w = el.detailHeroTrack.clientWidth || 1;
+      const idx = Math.round(el.detailHeroTrack.scrollLeft / w);
+      updateHeroIndicator(idx);
+    }, 60);
+  });
+
+  el.btnHeroPrev.addEventListener('click', (e) => {
+    e.stopPropagation();
+    scrollHeroTo(state.heroIndex - 1);
+  });
+
+  el.btnHeroNext.addEventListener('click', (e) => {
+    e.stopPropagation();
+    scrollHeroTo(state.heroIndex + 1);
+  });
+
+  el.detailHeroDots.addEventListener('click', (e) => {
+    const dot = e.target.closest('[data-dot-idx]');
+    if (!dot) return;
+    scrollHeroTo(Number(dot.dataset.dotIdx));
+  });
+
+  el.detailHeroTrack.addEventListener('click', (e) => {
+    const slide = e.target.closest('.hero-slide');
+    if (slide) openLightbox(Number(slide.dataset.photoIdx));
+  });
+
+  el.detailGallery.addEventListener('click', (e) => {
+    const card = e.target.closest('.gallery-card');
+    if (card) openLightbox(Number(card.dataset.photoIdx));
+  });
+
+  el.detailGallery.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      const card = e.target.closest('.gallery-card');
+      if (card) {
+        e.preventDefault();
+        openLightbox(Number(card.dataset.photoIdx));
+      }
+    }
+  });
+
+  // Lightbox controls & swipe
+  el.btnLightboxClose.addEventListener('click', closeLightbox);
+  el.lightboxModal.addEventListener('click', (e) => {
+    if (e.target === el.lightboxModal) closeLightbox();
+  });
+  el.btnLightboxPrev.addEventListener('click', () => openLightbox(state.lightboxIndex - 1));
+  el.btnLightboxNext.addEventListener('click', () => openLightbox(state.lightboxIndex + 1));
+
+  let lbTouchStartX = 0;
+  el.lightboxModal.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) lbTouchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  el.lightboxModal.addEventListener('touchend', (e) => {
+    if (e.changedTouches.length !== 1 || state.activePhotos.length <= 1) return;
+    const dx = e.changedTouches[0].clientX - lbTouchStartX;
+    if (Math.abs(dx) > 40) {
+      openLightbox(state.lightboxIndex + (dx < 0 ? 1 : -1));
+    }
+  }, { passive: true });
+
+  // Keyboard navigation
   document.addEventListener('keydown', (e) => {
+    if (!el.lightboxModal.hidden) {
+      if (e.key === 'Escape') closeLightbox();
+      else if (e.key === 'ArrowLeft') openLightbox(state.lightboxIndex - 1);
+      else if (e.key === 'ArrowRight') openLightbox(state.lightboxIndex + 1);
+      return;
+    }
     if (e.key !== 'Escape') return;
     if (!el.recipeModal.hidden) closeRecipeDetail();
     else if (!el.shoppingDrawer.hidden) closeShoppingDrawer();

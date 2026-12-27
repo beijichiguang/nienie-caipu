@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="/styles.css?v=6" />
+  <link rel="stylesheet" href="/styles.css?v=7" />
 </head>
 <body>
   <header class="site-header">
@@ -129,10 +129,16 @@
   <div class="modal-backdrop" id="recipe-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-recipe-title">
     <div class="modal-panel recipe-detail-panel">
       <button type="button" class="modal-close" id="btn-close-detail" aria-label="关闭菜谱详情">×</button>
-      <div class="detail-hero">
-        <img id="detail-img" src="" alt="" />
+      <div class="detail-hero" id="detail-hero">
+        <div class="detail-hero-track" id="detail-hero-track" aria-label="菜谱图片轮播"></div>
+        <button type="button" class="hero-nav hero-nav-prev" id="btn-hero-prev" hidden aria-label="上一张图片">‹</button>
+        <button type="button" class="hero-nav hero-nav-next" id="btn-hero-next" hidden aria-label="下一张图片">›</button>
         <div class="detail-hero-overlay">
-          <span class="detail-cat-badge" id="detail-category"></span>
+          <div class="detail-hero-left">
+            <span class="detail-cat-badge" id="detail-category"></span>
+            <span class="detail-hero-counter" id="detail-hero-counter" hidden></span>
+          </div>
+          <div class="hero-dots" id="detail-hero-dots" hidden></div>
           <button type="button" class="icon-fab" id="detail-fav-btn" aria-label="收藏菜谱">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </button>
@@ -224,9 +230,20 @@
     </aside>
   </div>
 
+  <!-- Full-Screen Image Lightbox -->
+  <div class="lightbox-backdrop" id="lightbox-modal" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button type="button" class="lightbox-close" id="btn-lightbox-close" aria-label="关闭大图">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="btn-lightbox-prev" hidden aria-label="上一张">‹</button>
+    <figure class="lightbox-stage">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption id="lightbox-caption"></figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="btn-lightbox-next" hidden aria-label="下一张">›</button>
+  </div>
+
   <!-- Toast Notification -->
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="/app.js?v=6"></script>
+  <script src="/app.js?v=7"></script>
 </body>
 </html>
