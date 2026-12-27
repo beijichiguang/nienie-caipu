@@ -7,8 +7,8 @@
   <meta name="description" content="拾味集是一款轻量、优雅的家庭菜谱浏览应用，支持智能搜索、份量自动换算、烹饪计时器与买菜清单。" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=4" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
 </head>
 <body>
   <header class="site-header">
@@ -60,27 +60,11 @@
             <span class="quick-tags-label">常用食材：</span>
             <button type="button" class="quick-tag" data-query="银耳">银耳</button>
             <button type="button" class="quick-tag" data-query="番茄">番茄</button>
-            <button type="button" class="quick-tag" data-query="鸡蛋">鸡蛋</button>
-            <button type="button" class="quick-tag" data-query="鸡">鸡肉</button>
-            <button type="button" class="quick-tag" data-query="鲈鱼">鲈鱼</button>
+            <button type="button" class="quick-tag" data-query="白菜">白菜</button>
+            <button type="button" class="quick-tag" data-query="粉条">粉条</button>
+            <button type="button" class="quick-tag" data-query="面">面食</button>
           </div>
         </div>
-
-        <article class="hero-spotlight" id="hero-spotlight" tabindex="0" role="button" aria-label="查看今日推荐菜谱">
-          <div class="spotlight-image-wrap">
-            <img id="spotlight-img" src="/images/tremella-lotus-soup.jpg" alt="红枣银耳莲子粥" />
-            <span class="spotlight-tag">今日推荐</span>
-          </div>
-          <div class="spotlight-body">
-            <div class="spotlight-meta">
-              <span id="spotlight-cat">甜品轻食</span>
-              <span aria-hidden="true">·</span>
-              <span id="spotlight-time">90 分钟</span>
-            </div>
-            <h2 class="spotlight-title" id="spotlight-title">红枣银耳莲子粥</h2>
-            <p class="spotlight-summary" id="spotlight-summary">温润清甜的家常私房银耳莲子粥，红枣香甜、银耳出胶软糯。</p>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -89,10 +73,10 @@
         <div class="filter-toolbar">
           <div class="category-pills" id="category-pills" role="tablist" aria-label="按分类筛选">
             <button type="button" class="pill active" data-category="全部" role="tab" aria-selected="true">全部菜谱</button>
-            <button type="button" class="pill" data-category="家常快手" role="tab" aria-selected="false">家常快手</button>
-            <button type="button" class="pill" data-category="暖心汤煲" role="tab" aria-selected="false">暖心汤煲</button>
-            <button type="button" class="pill" data-category="面食主食" role="tab" aria-selected="false">面食主食</button>
-            <button type="button" class="pill" data-category="甜品轻食" role="tab" aria-selected="false">甜品轻食</button>
+            <button type="button" class="pill" data-category="汤" role="tab" aria-selected="false">汤</button>
+            <button type="button" class="pill" data-category="荤菜" role="tab" aria-selected="false">荤菜</button>
+            <button type="button" class="pill" data-category="素菜" role="tab" aria-selected="false">素菜</button>
+            <button type="button" class="pill" data-category="面食" role="tab" aria-selected="false">面食</button>
             <button type="button" class="pill pill-fav" data-category="我的收藏" role="tab" aria-selected="false">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
               <span>我的收藏</span>
@@ -238,6 +222,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="/app.js?v=3"></script>
+  <script src="/app.js?v=5"></script>
 </body>
 </html>

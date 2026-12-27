@@ -238,16 +238,14 @@ button {
 
 /* Hero Section */
 .hero-section {
-  padding: 44px 0 36px;
+  padding: 34px 0 30px;
   border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, #faf7f2 0%, #f5efe6 100%);
 }
 
 .hero-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 40px;
-  align-items: center;
+  display: block;
+  max-width: 680px;
 }
 
 .hero-eyebrow {

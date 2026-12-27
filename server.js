@@ -1,6 +1,8 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const zlib = require('node:zlib');
+const crypto = require('node:crypto');
 
 const PORT = Number(process.env.PORT) || 8080;
 const HOST = process.env.K_SERVICE ? '0.0.0.0' : '127.0.0.1';
@@ -20,6 +22,60 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
 };
 
+const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.json', '.svg']);
+const NO_CACHE_EXTS = new Set(['.html', '.css', '.js', '.json']);
+
+function makeEtag(buf) {
+  return '"' + crypto.createHash('sha1').update(buf).digest('base64url').slice(0, 16) + '"';
+}
+
+function sendBuffer(req, res, data, ext, cacheControl) {
+  const etag = makeEtag(data);
+  if (req.headers['if-none-match'] === etag) {
+    res.writeHead(304, { ETag: etag, 'Cache-Control': cacheControl });
+    res.end();
+    return;
+  }
+
+  const headers = {
+    'Content-Type': MIME_TYPES[ext] || 'application/octet-stream',
+    'Cache-Control': cacheControl,
+    ETag: etag,
+    Vary: 'Accept-Encoding',
+  };
+
+  const acceptEncoding = String(req.headers['accept-encoding'] || '');
+  if (COMPRESSIBLE_EXTS.has(ext) && data.length > 512) {
+    if (acceptEncoding.includes('br')) {
+      zlib.brotliCompress(data, (err, compressed) => {
+        if (err) {
+          res.writeHead(200, headers);
+          res.end(req.method === 'HEAD' ? undefined : data);
+          return;
+        }
+        res.writeHead(200, { ...headers, 'Content-Encoding': 'br' });
+        res.end(req.method === 'HEAD' ? undefined : compressed);
+      });
+      return;
+    }
+    if (acceptEncoding.includes('gzip')) {
+      zlib.gzip(data, (err, compressed) => {
+        if (err) {
+          res.writeHead(200, headers);
+          res.end(req.method === 'HEAD' ? undefined : data);
+          return;
+        }
+        res.writeHead(200, { ...headers, 'Content-Encoding': 'gzip' });
+        res.end(req.method === 'HEAD' ? undefined : compressed);
+      });
+      return;
+    }
+  }
+
+  res.writeHead(200, headers);
+  res.end(req.method === 'HEAD' ? undefined : data);
+}
+
 const server = http.createServer((req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -31,21 +87,13 @@ const server = http.createServer((req, res) => {
 
   // Read-only server-side recipe API
   if (urlPath === '/api/recipes') {
-    fs.readFile(RECIPES_FILE, 'utf8', (err, data) => {
+    fs.readFile(RECIPES_FILE, (err, data) => {
       if (err) {
         res.writeHead(500, { 'Content-Type': 'application/json; charset=utf-8' });
         res.end(JSON.stringify({ error: '无法读取菜谱数据' }));
         return;
       }
-      res.writeHead(200, {
-        'Content-Type': 'application/json; charset=utf-8',
-        'Cache-Control': 'no-cache, must-revalidate',
-      });
-      if (req.method === 'HEAD') {
-        res.end();
-      } else {
-        res.end(data);
-      }
+      sendBuffer(req, res, data, '.json', 'no-cache, must-revalidate');
     });
     return;
   }
@@ -65,9 +113,9 @@ const server = http.createServer((req, res) => {
     }
 
     const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    const noCacheExts = new Set(['.html', '.js', '.css', '.json']);
-    const cacheControl = noCacheExts.has(ext) ? 'no-cache, must-revalidate' : 'public, max-age=86400';
+    const cacheControl = NO_CACHE_EXTS.has(ext)
+      ? 'no-cache, must-revalidate'
+      : 'public, max-age=31536000, immutable';
 
     fs.readFile(filePath, (readErr, data) => {
       if (readErr) {
@@ -75,15 +123,7 @@ const server = http.createServer((req, res) => {
         res.end('Not Found');
         return;
       }
-      res.writeHead(200, {
-        'Content-Type': contentType,
-        'Cache-Control': cacheControl,
-      });
-      if (req.method === 'HEAD') {
-        res.end();
-      } else {
-        res.end(data);
-      }
+      sendBuffer(req, res, data, ext, cacheControl);
     });
   });
 });

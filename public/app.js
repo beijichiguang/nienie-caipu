@@ -38,12 +38,6 @@
     recipeGrid: document.getElementById('recipe-grid'),
     emptyState: document.getElementById('empty-state'),
     btnResetFilters: document.getElementById('btn-reset-filters'),
-    heroSpotlight: document.getElementById('hero-spotlight'),
-    spotlightImg: document.getElementById('spotlight-img'),
-    spotlightCat: document.getElementById('spotlight-cat'),
-    spotlightTime: document.getElementById('spotlight-time'),
-    spotlightTitle: document.getElementById('spotlight-title'),
-    spotlightSummary: document.getElementById('spotlight-summary'),
     btnRandom: document.getElementById('btn-random-recipe'),
     // Detail modal
     recipeModal: document.getElementById('recipe-modal'),
@@ -129,19 +123,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  // Render Spotlight (uses first server recipe)
-  function renderSpotlight() {
-    const spotlight = state.recipes[0];
-    if (!spotlight) return;
-    el.heroSpotlight.dataset.id = spotlight.id;
-    el.spotlightImg.src = spotlight.image;
-    el.spotlightImg.alt = spotlight.title;
-    el.spotlightCat.textContent = spotlight.category;
-    el.spotlightTime.textContent = `${spotlight.time} 分钟`;
-    el.spotlightTitle.textContent = spotlight.title;
-    el.spotlightSummary.textContent = spotlight.desc;
-  }
-
   // Filter & Render Grid
   function getFilteredRecipes() {
     const q = state.searchQuery.trim().toLowerCase();
@@ -186,10 +167,21 @@
     el.recipeGrid.innerHTML = list
       .map((recipe) => {
         const isFav = state.favorites.has(recipe.id);
+        const thumbSrc = recipe.thumb || recipe.image;
+        const hdSrc = recipe.image;
         return `
         <article class="recipe-card" data-id="${recipe.id}" tabindex="0" role="button" aria-label="查看${escapeHtml(recipe.title)}菜谱">
           <div class="card-media">
-            <img src="${recipe.image}" alt="${escapeHtml(recipe.title)}" loading="lazy" />
+            <img
+              src="${thumbSrc}"
+              srcset="${thumbSrc} 640w, ${hdSrc} 1152w"
+              sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px"
+              alt="${escapeHtml(recipe.title)}"
+              width="640"
+              height="480"
+              loading="lazy"
+              decoding="async"
+            />
             <span class="card-cat">${escapeHtml(recipe.category)}</span>
             <button
               type="button"
@@ -440,7 +432,6 @@
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       state.recipes = Array.isArray(data) ? data : [];
-      renderSpotlight();
       renderGrid();
     } catch {
       el.resultCount.textContent = '加载失败';
@@ -526,17 +517,6 @@
         e.preventDefault();
         openRecipeDetail(card.dataset.id);
       }
-    }
-  });
-
-  el.heroSpotlight.addEventListener('click', () => {
-    if (el.heroSpotlight.dataset.id) openRecipeDetail(el.heroSpotlight.dataset.id);
-  });
-
-  el.heroSpotlight.addEventListener('keydown', (e) => {
-    if ((e.key === 'Enter' || e.key === ' ') && el.heroSpotlight.dataset.id) {
-      e.preventDefault();
-      openRecipeDetail(el.heroSpotlight.dataset.id);
     }
   });
 

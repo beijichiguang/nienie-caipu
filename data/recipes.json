@@ -2,12 +2,12 @@
   {
     "id": "cold-noodles",
     "title": "拌凉面",
-    "category": "面食主食",
+    "category": "面食",
     "time": 15,
     "difficulty": "新手友好",
     "servings": 2,
     "calories": "380 kcal",
-    "image": "/images/cold-noodles.jpg?v=hd",
+    "image": "/images/cold-noodles-hd.webp?v=2",
     "desc": "热油激香蒜末与辣椒面，再拌上几勺老干妈和脆爽黄瓜胡萝卜丝，酸辣开胃的私房拌凉面。",
     "ingredients": [
       {
@@ -70,17 +70,18 @@
         "timerMinutes": 0
       }
     ],
-    "tip": "冰箱拿出的凉面蒸的时间一定不要太久，蒸完用凉开水淘一遍能让面条恢复爽滑筋道；加几勺老干妈更香。"
+    "tip": "冰箱拿出的凉面蒸的时间一定不要太久，蒸完用凉开水淘一遍能让面条恢复爽滑筋道；加几勺老干妈更香。",
+    "thumb": "/images/cold-noodles-sm.webp?v=2"
   },
   {
     "id": "fried-liangfen",
     "title": "炒凉粉",
-    "category": "家常快手",
+    "category": "素菜",
     "time": 12,
     "difficulty": "新手友好",
     "servings": 2,
     "calories": "320 kcal",
-    "image": "/images/fried-liangfen.jpg?v=hd",
+    "image": "/images/fried-liangfen-hd.webp?v=2",
     "desc": "浓郁豆瓣蒜香裹满软糯弹滑的凉粉块，出锅再二次淋汁撒满葱花，街头风味在家轻松复刻。",
     "ingredients": [
       {
@@ -138,17 +139,18 @@
         "timerMinutes": 0
       }
     ],
-    "tip": "料汁分两次放：一半入锅炒入味，一半出锅后淋上，蒜香和酸辣味更有层次。"
+    "tip": "料汁分两次放：一半入锅炒入味，一半出锅后淋上，蒜香和酸辣味更有层次。",
+    "thumb": "/images/fried-liangfen-sm.webp?v=2"
   },
   {
     "id": "cold-sausage",
     "title": "凉拌火腿肠",
-    "category": "家常快手",
+    "category": "荤菜",
     "time": 8,
     "difficulty": "新手友好",
     "servings": 2,
     "calories": "240 kcal",
-    "image": "/images/cold-sausage.jpg?v=hd",
+    "image": "/images/cold-sausage-hd.webp?v=2",
     "desc": "五分钟就能搞定的快手下饭小菜，滚油激出干辣椒与葱丝的焦香，酸辣爽口越吃越上瘾。",
     "ingredients": [
       {
@@ -196,17 +198,18 @@
         "timerMinutes": 1
       }
     ],
-    "tip": "醋可以稍微多放一点更解腻开胃，热油一定要精准浇在干辣椒上才能激出香味。"
+    "tip": "醋可以稍微多放一点更解腻开胃，热油一定要精准浇在干辣椒上才能激出香味。",
+    "thumb": "/images/cold-sausage-sm.webp?v=2"
   },
   {
     "id": "cabbage-vermicelli",
     "title": "白菜炒粉条",
-    "category": "家常快手",
+    "category": "素菜",
     "time": 15,
     "difficulty": "新手友好",
     "servings": 2,
     "calories": "290 kcal",
-    "image": "/images/cabbage-vermicelli.jpg?v=hd",
+    "image": "/images/cabbage-vermicelli-hd.webp?v=2",
     "desc": "清甜脆嫩的白菜搭配吸饱酱香汤汁的滑溜粉条，简单快手却最落胃的北方家常菜。",
     "ingredients": [
       {
@@ -249,17 +252,18 @@
         "timerMinutes": 2
       }
     ],
-    "tip": "粉条提前煮熟再下锅，炒的时候既不容易粘锅也能更快吸饱酱香味。"
+    "tip": "粉条提前煮熟再下锅，炒的时候既不容易粘锅也能更快吸饱酱香味。",
+    "thumb": "/images/cabbage-vermicelli-sm.webp?v=2"
   },
   {
     "id": "boiled-mo",
     "title": "煮馍",
-    "category": "暖心汤煲",
+    "category": "面食",
     "time": 25,
     "difficulty": "新手友好",
     "servings": 3,
     "calories": "410 kcal",
-    "image": "/images/boiled-mo.jpg?v=hd",
+    "image": "/images/boiled-mo-hd.webp?v=2",
     "desc": "干馒头块裹上薄面粉与蘑菇、白菜、豆腐、粉条同煮，汤汁浓醇挂糊，撒一把白胡椒粉暖透全身。",
     "ingredients": [
       {
@@ -326,17 +330,18 @@
         "timerMinutes": 4
       }
     ],
-    "tip": "馒头提前从冰箱拿出来在外面多放几天，干裂的馒头煮起来最筋道不散；也可以提前一天切条晾着，下锅前撒面粉能让汤汁更浓稠。"
+    "tip": "馒头提前从冰箱拿出来在外面多放几天，干裂的馒头煮起来最筋道不散；也可以提前一天切条晾着，下锅前撒面粉能让汤汁更浓稠。",
+    "thumb": "/images/boiled-mo-sm.webp?v=2"
   },
   {
     "id": "tremella-lotus-porridge",
     "title": "红枣银耳莲子粥",
-    "category": "甜品轻食",
+    "category": "汤",
     "time": 90,
     "difficulty": "新手友好",
     "servings": 3,
     "calories": "180 kcal",
-    "image": "/images/tremella-lotus-soup.jpg?v=hd",
+    "image": "/images/tremella-lotus-soup-hd.webp?v=2",
     "desc": "温润清甜的家常私房银耳莲子粥，红枣香甜、银耳出胶软糯，慢火熬出满满一锅暖心好味。",
     "ingredients": [
       {
@@ -383,17 +388,18 @@
         "timerMinutes": 10
       }
     ],
-    "tip": "红枣七八个、莲子十几个、银耳一小撮就够煮出满满一锅，切忌材料放太多；没有冰糖的话出锅再放白糖味道一样清甜。"
+    "tip": "红枣七八个、莲子十几个、银耳一小撮就够煮出满满一锅，切忌材料放太多；没有冰糖的话出锅再放白糖味道一样清甜。",
+    "thumb": "/images/tremella-lotus-soup-sm.webp?v=2"
   },
   {
     "id": "tomato-egg",
     "title": "沙瓤番茄滑炒蛋",
-    "category": "家常快手",
+    "category": "素菜",
     "time": 12,
     "difficulty": "新手友好",
     "servings": 2,
     "calories": "260 kcal",
-    "image": "/images/tomato-egg.jpg?v=hd",
+    "image": "/images/tomato-egg-hd.webp?v=2",
     "desc": "酸甜多汁的沙瓤番茄裹满蓬松嫩滑的金黄蛋花，拌米饭能多吃两碗的国民家常菜。",
     "ingredients": [
       {
@@ -450,17 +456,18 @@
         "timerMinutes": 1
       }
     ],
-    "tip": "蛋液里加 1 勺温水，炒出来的鸡蛋会格外蓬松嫩滑；番茄去皮后口感更细腻、更容易出沙。"
+    "tip": "蛋液里加 1 勺温水，炒出来的鸡蛋会格外蓬松嫩滑；番茄去皮后口感更细腻、更容易出沙。",
+    "thumb": "/images/tomato-egg-sm.webp?v=2"
   },
   {
     "id": "braised-pork",
     "title": "秘制琥珀红烧肉",
-    "category": "暖心汤煲",
+    "category": "荤菜",
     "time": 55,
     "difficulty": "家常进阶",
     "servings": 4,
     "calories": "520 kcal",
-    "image": "/images/braised-pork.jpg?v=hd",
+    "image": "/images/braised-pork-hd.webp?v=2",
     "desc": "冰糖小火慢炒琥珀糖色，肥瘦相间的五花肉在砂锅里咕嘟慢炖，肥而不腻、入口即化。",
     "ingredients": [
       {
@@ -526,17 +533,18 @@
         "timerMinutes": 5
       }
     ],
-    "tip": "炖肉一定要加滚烫的开水，加冷水会让肉质骤然收紧变柴；最后收汁时不停轻晃锅身防粘底。"
+    "tip": "炖肉一定要加滚烫的开水，加冷水会让肉质骤然收紧变柴；最后收汁时不停轻晃锅身防粘底。",
+    "thumb": "/images/braised-pork-sm.webp?v=2"
   },
   {
     "id": "steamed-bass",
     "title": "广式葱油清蒸鲈鱼",
-    "category": "家常快手",
+    "category": "荤菜",
     "time": 18,
     "difficulty": "新手友好",
     "servings": 3,
     "calories": "210 kcal",
-    "image": "/images/steamed-bass.jpg?v=hd",
+    "image": "/images/steamed-bass-hd.webp?v=2",
     "desc": "保留海鲈鱼最本真的鲜甜，肉质雪白如蒜瓣，淋上一勺滚油激出姜葱清香。",
     "ingredients": [
       {
@@ -593,17 +601,18 @@
         "timerMinutes": 1
       }
     ],
-    "tip": "蒸鱼水偏腥一定要倒掉；蒸鱼豉油沿盘边淋入而不是直接浇在鱼皮上，能让鱼肉颜色保持雪白透亮。"
+    "tip": "蒸鱼水偏腥一定要倒掉；蒸鱼豉油沿盘边淋入而不是直接浇在鱼皮上，能让鱼肉颜色保持雪白透亮。",
+    "thumb": "/images/steamed-bass-sm.webp?v=2"
   },
   {
     "id": "scallion-noodles",
     "title": "本帮焦香葱油拌面",
-    "category": "面食主食",
+    "category": "面食",
     "time": 15,
     "difficulty": "新手友好",
     "servings": 2,
     "calories": "430 kcal",
-    "image": "/images/scallion-noodles.jpg?v=hd",
+    "image": "/images/scallion-noodles-hd.webp?v=2",
     "desc": "小火把小葱熬至焦褐酥脆，浓郁葱油与双酱包裹弹牙细面，再配半颗溏心蛋，治愈深夜胃口。",
     "ingredients": [
       {
@@ -660,17 +669,18 @@
         "timerMinutes": 4
       }
     ],
-    "tip": "小葱一定要擦干再下锅，避免溅油；熬好的葱油可密封冷藏保存一周，随时拌面拌菜都极香。"
+    "tip": "小葱一定要擦干再下锅，避免溅油；熬好的葱油可密封冷藏保存一周，随时拌面拌菜都极香。",
+    "thumb": "/images/scallion-noodles-sm.webp?v=2"
   },
   {
     "id": "chicken-soup",
     "title": "松茸香菇老母鸡汤",
-    "category": "暖心汤煲",
+    "category": "汤",
     "time": 75,
     "difficulty": "功夫慢做",
     "servings": 4,
     "calories": "310 kcal",
-    "image": "/images/chicken-soup.jpg?v=hd",
+    "image": "/images/chicken-soup-hd.webp?v=2",
     "desc": "金黄清澈的鸡汤交织着山珍菌菇的馥郁鲜香，无需味精，一碗下肚浑身暖意融融。",
     "ingredients": [
       {
@@ -722,17 +732,18 @@
         "timerMinutes": 15
       }
     ],
-    "tip": "盐一定要在最后出锅前再放，过早放盐会让鸡肉纤维收紧，鲜味不易释放到汤里。"
+    "tip": "盐一定要在最后出锅前再放，过早放盐会让鸡肉纤维收紧，鲜味不易释放到汤里。",
+    "thumb": "/images/chicken-soup-sm.webp?v=2"
   },
   {
     "id": "osmanthus-dessert",
     "title": "桂花酒酿小圆子",
-    "category": "甜品轻食",
+    "category": "汤",
     "time": 10,
     "difficulty": "新手友好",
     "servings": 2,
     "calories": "240 kcal",
-    "image": "/images/osmanthus-dessert.jpg?v=hd",
+    "image": "/images/osmanthus-dessert-hd.webp?v=2",
     "desc": "软糯弹牙的糯米小圆子浮在清甜微醺的米酒汤中，缀满金黄干桂花，秋冬季最温柔的餐后甜汤。",
     "ingredients": [
       {
@@ -779,6 +790,7 @@
         "timerMinutes": 0
       }
     ],
-    "tip": "酒酿不耐高温久煮，最后关火前再下锅微热，才能保留清甜甘醇的米酒香。"
+    "tip": "酒酿不耐高温久煮，最后关火前再下锅微热，才能保留清甜甘醇的米酒香。",
+    "thumb": "/images/osmanthus-dessert-sm.webp?v=2"
   }
 ]
