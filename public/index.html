@@ -3,31 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>拾味集 · 家庭菜谱手账</title>
-  <meta name="description" content="拾味集是一款轻量、优雅的家庭菜谱浏览应用，支持智能搜索、份量自动换算、烹饪计时器与买菜清单。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <title>拾味集 · 家常菜谱</title>
+  <meta name="description" content="清新简约的家常菜谱手账，支持按菜名与食材快速查找、份量自动换算、步骤勾选计时与买菜清单。" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" id="brand-home">
-        <span class="brand-mark" aria-hidden="true">拾</span>
-        <div class="brand-text">
-          <span class="brand-title">拾味集</span>
-          <span class="brand-subtitle">家庭菜谱手账</span>
-        </div>
-      </a>
+      <div class="brand-group">
+        <a href="#top" class="brand" id="brand-home">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+          </span>
+          <h1 class="brand-title">拾味集</h1>
+        </a>
+        <span class="result-count" id="result-count">加载中...</span>
+      </div>
 
-      <nav class="header-actions" aria-label="主要操作">
-        <button type="button" class="btn btn-ghost" id="btn-random-recipe" title="随机推荐一道菜">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-          <span>今天吃什么</span>
+      <nav class="header-actions" aria-label="快捷工具">
+        <button type="button" class="btn btn-ghost" id="btn-random-recipe" title="随机推荐一道家常菜">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span>随机一菜</span>
         </button>
-        <button type="button" class="btn btn-primary" id="btn-open-shopping" aria-label="打开买菜清单">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <button type="button" class="btn btn-soft" id="btn-open-shopping" aria-label="打开买菜清单">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span>买菜清单</span>
           <span class="badge-count" id="shopping-count" hidden>0</span>
         </button>
@@ -36,63 +35,43 @@
   </header>
 
   <main id="top" class="main-content">
-    <section class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-eyebrow">四季三餐 · 居家好味</p>
-          <h1 class="hero-title">把日常烟火气，<br />写成一本好用的菜谱</h1>
-          <p class="hero-desc">
-            按食材或耗时快速找菜，一键换算用餐份量，跟着步骤勾选进度与倒计时，顺手整理今日买菜清单。
-          </p>
-          <div class="search-bar-wrap">
-            <label for="search-input" class="sr-only">搜索菜名或食材</label>
-            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input
-              type="search"
-              id="search-input"
-              class="search-input"
-              placeholder="搜菜名或食材，如：银耳、番茄、鲈鱼、五花肉..."
-              autocomplete="off"
-            />
-            <button type="button" class="search-clear" id="btn-clear-search" hidden aria-label="清空搜索">×</button>
-          </div>
-          <div class="quick-tags" aria-label="热门食材快捷搜索">
-            <span class="quick-tags-label">常用食材：</span>
-            <button type="button" class="quick-tag" data-query="银耳">银耳</button>
-            <button type="button" class="quick-tag" data-query="凉粉">凉粉</button>
-            <button type="button" class="quick-tag" data-query="白菜">白菜</button>
-            <button type="button" class="quick-tag" data-query="粉条">粉条</button>
-            <button type="button" class="quick-tag" data-query="面">面食</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <section class="catalog-section" aria-label="菜谱列表">
       <div class="container">
         <div class="filter-toolbar">
           <div class="category-pills" id="category-pills" role="tablist" aria-label="按分类筛选">
-            <button type="button" class="pill active" data-category="全部" role="tab" aria-selected="true">全部菜谱</button>
-            <button type="button" class="pill" data-category="汤" role="tab" aria-selected="false">汤</button>
-            <button type="button" class="pill" data-category="荤菜" role="tab" aria-selected="false">荤菜</button>
+            <button type="button" class="pill active" data-category="全部" role="tab" aria-selected="true">全部</button>
             <button type="button" class="pill" data-category="素菜" role="tab" aria-selected="false">素菜</button>
+            <button type="button" class="pill" data-category="荤菜" role="tab" aria-selected="false">荤菜</button>
             <button type="button" class="pill" data-category="面食" role="tab" aria-selected="false">面食</button>
+            <button type="button" class="pill" data-category="汤" role="tab" aria-selected="false">汤粥</button>
             <button type="button" class="pill pill-fav" data-category="我的收藏" role="tab" aria-selected="false">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              <span>我的收藏</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+              <span>收藏</span>
               <span class="fav-count" id="fav-count">0</span>
             </button>
           </div>
 
-          <div class="filter-secondary">
+          <div class="filter-controls">
+            <div class="search-bar-wrap">
+              <label for="search-input" class="sr-only">搜索菜名或食材</label>
+              <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="搜菜名或食材，如：空心菜、凉面..."
+                autocomplete="off"
+              />
+              <button type="button" class="search-clear" id="btn-clear-search" hidden aria-label="清空搜索">×</button>
+            </div>
+
             <label for="time-filter" class="sr-only">按耗时筛选</label>
             <select id="time-filter" class="select-control">
               <option value="all">全部耗时</option>
-              <option value="15">15 分钟快手</option>
-              <option value="30">30 分钟以内</option>
-              <option value="60">慢炖好味 (30分钟+)</option>
+              <option value="15">15分钟内</option>
+              <option value="30">30分钟内</option>
+              <option value="60">30分钟以上</option>
             </select>
-            <span class="result-count" id="result-count">正在加载菜谱...</span>
           </div>
         </div>
 
@@ -100,8 +79,8 @@
 
         <div class="empty-state" id="empty-state" hidden>
           <p class="empty-title">没有找到匹配的菜谱</p>
-          <p class="empty-desc">试试更换搜索词或切换分类查看其他菜谱。</p>
-          <button type="button" class="btn btn-secondary" id="btn-reset-filters">重置筛选条件</button>
+          <p class="empty-desc">试试换个关键词，或重置筛选条件查看全部家常菜。</p>
+          <button type="button" class="btn btn-secondary" id="btn-reset-filters">重置筛选</button>
         </div>
       </div>
     </section>
@@ -109,8 +88,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>拾味集 · 记录每一顿认真对待的家常饭</p>
-      <p class="footer-note">菜谱内容由服务端统一维护</p>
+      <span>拾味集 · 家常菜谱记录</span>
     </div>
   </footer>
 
@@ -140,7 +118,7 @@
           </div>
           <div class="hero-dots" id="detail-hero-dots" hidden></div>
           <button type="button" class="icon-fab" id="detail-fav-btn" aria-label="收藏菜谱">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           </button>
         </div>
       </div>
@@ -151,7 +129,7 @@
           <p id="detail-desc" class="detail-desc"></p>
           <div class="detail-metrics">
             <div class="metric-item">
-              <span class="metric-label">总耗时</span>
+              <span class="metric-label">耗时</span>
               <strong id="detail-time"></strong>
             </div>
             <div class="metric-item">
@@ -163,7 +141,7 @@
               <strong id="detail-calories"></strong>
             </div>
             <div class="metric-item metric-servings">
-              <span class="metric-label">用餐份量</span>
+              <span class="metric-label">份量换算</span>
               <div class="servings-stepper">
                 <button type="button" id="btn-servings-dec" aria-label="减少份量">−</button>
                 <strong id="detail-servings">2 人份</strong>
@@ -176,21 +154,21 @@
         <div class="detail-columns">
           <section class="detail-ingredients">
             <div class="section-head">
-              <h3>所需食材</h3>
+              <h3>用料准备</h3>
               <button type="button" class="btn-link" id="btn-add-to-shopping">+ 加入买菜清单</button>
             </div>
-            <p class="section-hint">勾选已有食材，未勾选的将一键加入买菜清单</p>
+            <p class="section-hint">点击勾选家里已有的食材，其余一键加入清单</p>
             <ul class="ingredient-list" id="detail-ingredients-list"></ul>
           </section>
 
           <section class="detail-steps">
             <div class="section-head">
-              <h3>烹饪步骤</h3>
-              <span class="progress-text" id="detail-progress-text">0 / 0 完成</span>
+              <h3>做法步骤</h3>
+              <span class="progress-text" id="detail-progress-text">0 / 0</span>
             </div>
             <ol class="steps-list" id="detail-steps-list"></ol>
             <div class="chef-tip" id="detail-tip-box">
-              <strong>主厨小贴士</strong>
+              <strong>小贴士</strong>
               <p id="detail-tip"></p>
             </div>
           </section>
@@ -210,7 +188,7 @@
       <div class="drawer-header">
         <div>
           <h2 id="drawer-title">买菜清单</h2>
-          <p class="drawer-subtitle" id="drawer-subtitle">轻松核对今日采购食材</p>
+          <p class="drawer-subtitle" id="drawer-subtitle">核对需要采购的食材</p>
         </div>
         <button type="button" class="modal-close drawer-close" id="btn-close-shopping" aria-label="关闭买菜清单">×</button>
       </div>
@@ -219,12 +197,12 @@
         <ul class="shopping-list" id="shopping-list"></ul>
         <div class="shopping-empty" id="shopping-empty" hidden>
           <p>清单还是空的</p>
-          <span>打开任意菜谱点击「加入买菜清单」即可整理采购项。</span>
+          <span>在菜谱详情中点击「加入买菜清单」即可汇总待买食材。</span>
         </div>
       </div>
 
       <div class="drawer-footer">
-        <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-checked">清除已买项</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="btn-clear-checked">清除已买</button>
         <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-clear-all-shopping">清空全部</button>
       </div>
     </aside>
@@ -235,7 +213,7 @@
     <button type="button" class="lightbox-close" id="btn-lightbox-close" aria-label="关闭大图">×</button>
     <button type="button" class="lightbox-nav lightbox-prev" id="btn-lightbox-prev" hidden aria-label="上一张">‹</button>
     <figure class="lightbox-stage">
-      <img id="lightbox-img" src="" alt="" />
+      <img id="lightbox-img" alt="" />
       <figcaption id="lightbox-caption"></figcaption>
     </figure>
     <button type="button" class="lightbox-nav lightbox-next" id="btn-lightbox-next" hidden aria-label="下一张">›</button>
@@ -244,6 +222,6 @@
   <!-- Toast Notification -->
   <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 
-  <script src="/app.js?v=7"></script>
+  <script src="/app.js?v=8"></script>
 </body>
 </html>

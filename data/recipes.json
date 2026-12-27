@@ -1,5 +1,64 @@
 [
   {
+    "id": "stir-fried-water-spinach",
+    "title": "爆炒空心菜",
+    "category": "素菜",
+    "time": 8,
+    "difficulty": "新手友好",
+    "servings": 2,
+    "calories": "140 kcal",
+    "image": "/images/water-spinach-hd.webp?v=2",
+    "thumb": "/images/water-spinach-sm.webp?v=1",
+    "desc": "五成热油爆香姜蒜与干海椒，大火快炒出翠绿脆嫩的空心菜，简单调味就很下饭。",
+    "ingredients": [
+      {
+        "name": "空心菜",
+        "amount": 1,
+        "unit": "把"
+      },
+      {
+        "name": "蒜",
+        "amount": 1,
+        "unit": "颗"
+      },
+      {
+        "name": "姜",
+        "amount": 0,
+        "unit": "少许"
+      },
+      {
+        "name": "干海椒",
+        "amount": 2,
+        "unit": "粒"
+      },
+      {
+        "name": "青椒、红椒（可选）",
+        "amount": 0,
+        "unit": "按个人爱好添加"
+      },
+      {
+        "name": "盐、鸡精、蚝油",
+        "amount": 0,
+        "unit": "适量"
+      }
+    ],
+    "steps": [
+      {
+        "text": "准备食材：空心菜洗净择好，准备蒜一颗、姜少许、干海椒两粒，其他青椒和红椒根据个人爱好添加。",
+        "timerMinutes": 0
+      },
+      {
+        "text": "锅中热油至五成热，下入姜、蒜、辣椒爆炒几下激出香味。",
+        "timerMinutes": 0
+      },
+      {
+        "text": "下空心菜，依次加盐、鸡精、蚝油，大火继续爆炒几分钟即可出锅。",
+        "timerMinutes": 3
+      }
+    ],
+    "tip": "油温五成热下姜蒜辣椒爆香后全程大火快炒，空心菜保持翠绿脆嫩更好吃。"
+  },
+  {
     "id": "hui-mashi",
     "title": "烩麻食",
     "category": "面食",

@@ -168,9 +168,18 @@
     });
   }
 
+  function formatIngredientPreview(ingredients) {
+    if (!Array.isArray(ingredients) || ingredients.length === 0) return '';
+    const names = ingredients
+      .map((i) => String(i.name || '').replace(/（[^）]*）/g, '').trim())
+      .filter(Boolean);
+    const shown = names.slice(0, 4).join(' · ');
+    return names.length > 4 ? `${shown} 等` : shown;
+  }
+
   function renderGrid() {
     const list = getFilteredRecipes();
-    el.resultCount.textContent = `共 ${list.length} 道菜谱`;
+    el.resultCount.textContent = `共 ${list.length} 道`;
     el.favCount.textContent = String(state.favorites.size);
 
     if (list.length === 0) {
@@ -185,13 +194,14 @@
         const isFav = state.favorites.has(recipe.id);
         const thumbSrc = recipe.thumb || recipe.image;
         const hdSrc = recipe.image;
+        const ingPreview = formatIngredientPreview(recipe.ingredients);
         return `
         <article class="recipe-card" data-id="${recipe.id}" tabindex="0" role="button" aria-label="查看${escapeHtml(recipe.title)}菜谱">
           <div class="card-media">
             <img
               src="${thumbSrc}"
-              srcset="${thumbSrc} 640w, ${hdSrc} 1152w"
-              sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 380px"
+              srcset="${thumbSrc} 640w, ${hdSrc} 1024w"
+              sizes="(max-width: 640px) 100vw, (max-width: 960px) 50vw, 360px"
               alt="${escapeHtml(recipe.title)}"
               width="640"
               height="480"
@@ -205,18 +215,17 @@
               data-fav-id="${recipe.id}"
               aria-label="${isFav ? '取消收藏' : '收藏'}${escapeHtml(recipe.title)}"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
             </button>
           </div>
           <div class="card-body">
-            <h3 class="card-title">${escapeHtml(recipe.title)}</h3>
+            <div class="card-head">
+              <h2 class="card-title">${escapeHtml(recipe.title)}</h2>
+              <span class="card-time">${recipe.time} 分钟</span>
+            </div>
             <p class="card-desc">${escapeHtml(recipe.desc)}</p>
-            <div class="card-meta">
-              <div class="card-meta-group">
-                <span class="meta-pill">⏱ ${recipe.time} 分钟</span>
-                <span class="meta-pill">🍽 ${recipe.servings} 人份</span>
-              </div>
-              <span>${escapeHtml(recipe.difficulty)}</span>
+            <div class="card-meta" title="${escapeHtml(ingPreview)}">
+              <span class="card-ingredients">${escapeHtml(ingPreview)}</span>
             </div>
           </div>
         </article>
@@ -570,16 +579,20 @@
     el.searchInput.focus();
   });
 
-  document.querySelectorAll('.quick-tag').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const q = btn.dataset.query || '';
-      state.searchQuery = q;
-      el.searchInput.value = q;
-      el.btnClearSearch.hidden = false;
-      renderGrid();
-      document.querySelector('.catalog-section').scrollIntoView({ behavior: 'smooth' });
+  function resetFilters() {
+    state.searchQuery = '';
+    state.category = '全部';
+    state.timeFilter = 'all';
+    el.searchInput.value = '';
+    el.btnClearSearch.hidden = true;
+    el.timeFilter.value = 'all';
+    el.categoryPills.querySelectorAll('.pill').forEach((p) => {
+      const active = p.dataset.category === '全部';
+      p.classList.toggle('active', active);
+      p.setAttribute('aria-selected', String(active));
     });
-  });
+    renderGrid();
+  }
 
   el.categoryPills.addEventListener('click', (e) => {
     const pill = e.target.closest('.pill');
@@ -598,20 +611,15 @@
     renderGrid();
   });
 
-  el.btnResetFilters.addEventListener('click', () => {
-    state.searchQuery = '';
-    state.category = '全部';
-    state.timeFilter = 'all';
-    el.searchInput.value = '';
-    el.btnClearSearch.hidden = true;
-    el.timeFilter.value = 'all';
-    el.categoryPills.querySelectorAll('.pill').forEach((p) => {
-      const active = p.dataset.category === '全部';
-      p.classList.toggle('active', active);
-      p.setAttribute('aria-selected', String(active));
+  el.btnResetFilters.addEventListener('click', resetFilters);
+  const brandHome = document.getElementById('brand-home');
+  if (brandHome) {
+    brandHome.addEventListener('click', () => {
+      if (state.searchQuery || state.category !== '全部' || state.timeFilter !== 'all') {
+        resetFilters();
+      }
     });
-    renderGrid();
-  });
+  }
 
   el.recipeGrid.addEventListener('click', (e) => {
     const favBtn = e.target.closest('[data-fav-id]');
