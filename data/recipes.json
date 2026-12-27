@@ -1,5 +1,138 @@
 [
   {
+    "id": "cold-noodles",
+    "title": "拌凉面",
+    "category": "面食主食",
+    "time": 15,
+    "difficulty": "新手友好",
+    "servings": 2,
+    "calories": "380 kcal",
+    "image": "/images/cold-noodles.jpg",
+    "desc": "热油激香蒜末与辣椒面，再拌上几勺老干妈和脆爽黄瓜胡萝卜丝，酸辣开胃的私房拌凉面。",
+    "ingredients": [
+      { "name": "凉面", "amount": 1, "unit": "份（约3元）" },
+      { "name": "胡萝卜", "amount": 0.5, "unit": "根" },
+      { "name": "黄瓜", "amount": 0.5, "unit": "根" },
+      { "name": "大蒜（切末）", "amount": 3, "unit": "瓣" },
+      { "name": "辣椒面", "amount": 1, "unit": "勺" },
+      { "name": "老干妈", "amount": 2, "unit": "勺" },
+      { "name": "醋", "amount": 2, "unit": "勺" },
+      { "name": "酱油", "amount": 1, "unit": "少许" },
+      { "name": "盐", "amount": 2, "unit": "克" }
+    ],
+    "steps": [
+      { "text": "如果凉面是放过冰箱的，稍微上锅蒸一下（注意不要蒸太久，不然面太软），蒸出来用凉开水淘一遍沥干；新鲜买的则无需蒸。", "timerMinutes": 3 },
+      { "text": "胡萝卜切细丝、黄瓜切细丝，码在凉面上；再依次放入蒜末、辣椒面、醋、盐和少量酱油。", "timerMinutes": 0 },
+      { "text": "锅里烧热油直接浇在辣椒面和蒜末上激出香味，最后加几勺老干妈充分拌匀即可开吃。", "timerMinutes": 0 }
+    ],
+    "tip": "冰箱拿出的凉面蒸的时间一定不要太久，蒸完用凉开水淘一遍能让面条恢复爽滑筋道；加几勺老干妈更香。"
+  },
+  {
+    "id": "fried-liangfen",
+    "title": "炒凉粉",
+    "category": "家常快手",
+    "time": 12,
+    "difficulty": "新手友好",
+    "servings": 2,
+    "calories": "320 kcal",
+    "image": "/images/fried-liangfen.jpg",
+    "desc": "浓郁豆瓣蒜香裹满软糯弹滑的凉粉块，出锅再二次淋汁撒满葱花，街头风味在家轻松复刻。",
+    "ingredients": [
+      { "name": "凉粉", "amount": 1, "unit": "份" },
+      { "name": "大蒜（切碎）", "amount": 1, "unit": "头" },
+      { "name": "小葱（切碎）", "amount": 0.5, "unit": "根" },
+      { "name": "豆瓣酱", "amount": 2, "unit": "勺" },
+      { "name": "酱油", "amount": 2, "unit": "勺" },
+      { "name": "醋", "amount": 1, "unit": "勺" },
+      { "name": "盐与鸡精", "amount": 1, "unit": "少许" },
+      { "name": "清水", "amount": 0.5, "unit": "杯" }
+    ],
+    "steps": [
+      { "text": "大蒜切碎、葱切葱花；碗中放入少量盐、鸡精、2 勺酱油、1 勺醋、2 勺豆瓣酱并加半杯水，搅匀调成料汁备用。", "timerMinutes": 0 },
+      { "text": "锅中倒油烧至五分热，下葱蒜碎炒香，倒入一半料汁，再下凉粉块中火翻炒几分钟使其入味。", "timerMinutes": 4 },
+      { "text": "盛出装盘后，淋上剩余的料汁，最后撒一把翠绿葱花即可。", "timerMinutes": 0 }
+    ],
+    "tip": "料汁分两次放：一半入锅炒入味，一半出锅后淋上，蒜香和酸辣味更有层次。"
+  },
+  {
+    "id": "cold-sausage",
+    "title": "凉拌火腿肠",
+    "category": "家常快手",
+    "time": 8,
+    "difficulty": "新手友好",
+    "servings": 2,
+    "calories": "240 kcal",
+    "image": "/images/cold-sausage.jpg",
+    "desc": "五分钟就能搞定的快手下饭小菜，滚油激出干辣椒与葱丝的焦香，酸辣爽口越吃越上瘾。",
+    "ingredients": [
+      { "name": "火腿肠", "amount": 2, "unit": "根" },
+      { "name": "大葱（切丝）", "amount": 0.5, "unit": "根" },
+      { "name": "干辣椒", "amount": 4, "unit": "个" },
+      { "name": "醋", "amount": 3, "unit": "勺" },
+      { "name": "盐与鸡精", "amount": 1, "unit": "少许" },
+      { "name": "食用油", "amount": 2, "unit": "勺" }
+    ],
+    "steps": [
+      { "text": "火腿肠切圆片，大葱切丝，干辣椒剪段备用。", "timerMinutes": 0 },
+      { "text": "将醋、盐、鸡精调成拌汁（醋可以适量多加，也可加少量清水调匀），与火腿肠、葱丝、干辣椒混在一起。", "timerMinutes": 0 },
+      { "text": "锅里烧热油，直接浇在干辣椒和葱丝上激香，拌匀即可上桌。", "timerMinutes": 1 }
+    ],
+    "tip": "醋可以稍微多放一点更解腻开胃，热油一定要精准浇在干辣椒上才能激出香味。"
+  },
+  {
+    "id": "cabbage-vermicelli",
+    "title": "白菜炒粉条",
+    "category": "家常快手",
+    "time": 15,
+    "difficulty": "新手友好",
+    "servings": 2,
+    "calories": "290 kcal",
+    "image": "/images/cabbage-vermicelli.jpg",
+    "desc": "清甜脆嫩的白菜搭配吸饱酱香汤汁的滑溜粉条，简单快手却最落胃的北方家常菜。",
+    "ingredients": [
+      { "name": "大白菜（切条）", "amount": 300, "unit": "克" },
+      { "name": "粉条（提前煮熟）", "amount": 1, "unit": "把" },
+      { "name": "葱姜与干辣椒", "amount": 1, "unit": "份" },
+      { "name": "酱油", "amount": 2, "unit": "勺" },
+      { "name": "盐、调花、鸡精", "amount": 1, "unit": "适量" }
+    ],
+    "steps": [
+      { "text": "粉条提前用沸水煮熟沥干；大白菜洗净切条，准备好葱、姜和干辣椒。", "timerMinutes": 5 },
+      { "text": "热锅倒油，下葱、姜、干辣椒爆香，先倒入白菜条翻炒至微微变软。", "timerMinutes": 3 },
+      { "text": "加入煮好的粉条，依次调入盐、调花（花椒粉/十三香）、鸡精和酱油，大火翻炒均匀入味即可出锅。", "timerMinutes": 2 }
+    ],
+    "tip": "粉条提前煮熟再下锅，炒的时候既不容易粘锅也能更快吸饱酱香味。"
+  },
+  {
+    "id": "boiled-mo",
+    "title": "煮馍",
+    "category": "暖心汤煲",
+    "time": 25,
+    "difficulty": "新手友好",
+    "servings": 3,
+    "calories": "410 kcal",
+    "image": "/images/boiled-mo.jpg",
+    "desc": "干馒头块裹上薄面粉与蘑菇、白菜、豆腐、粉条同煮，汤汁浓醇挂糊，撒一把白胡椒粉暖透全身。",
+    "ingredients": [
+      { "name": "干馒头（切条/块）", "amount": 2, "unit": "个" },
+      { "name": "面粉（裹馒头用）", "amount": 2, "unit": "勺" },
+      { "name": "平菇（撕小条）", "amount": 150, "unit": "克" },
+      { "name": "大白菜（帮叶分切）", "amount": 200, "unit": "克" },
+      { "name": "豆腐（切条）", "amount": 150, "unit": "克" },
+      { "name": "粉条", "amount": 1, "unit": "把" },
+      { "name": "葱、姜、干辣椒（或小米辣）", "amount": 1, "unit": "份" },
+      { "name": "酱油", "amount": 2, "unit": "勺" },
+      { "name": "盐、调花、白胡椒粉", "amount": 1, "unit": "适量" }
+    ],
+    "steps": [
+      { "text": "准备食材：豆腐切条，白菜帮切宽条、白菜叶切大条，蘑菇撕成小条；干馒头切成条块，下锅前均匀撒上面粉。", "timerMinutes": 0 },
+      { "text": "锅中烧热油，先放葱、姜、干辣椒（可加几粒小米辣）炒香，加入盐、酱油、调花，倒入蘑菇和白菜翻炒一会。", "timerMinutes": 3 },
+      { "text": "加入足量清水烧开，放入粉条和豆腐条煮一会至软熟。", "timerMinutes": 6 },
+      { "text": "最后放入撒好面粉的馒头块再煮一会，撒上白胡椒粉稍煮片刻即可热乎食用。", "timerMinutes": 4 }
+    ],
+    "tip": "馒头提前从冰箱拿出来在外面多放几天，干裂的馒头煮起来最筋道不散；也可以提前一天切条晾着，下锅前撒面粉能让汤汁更浓稠。"
+  },
+  {
     "id": "tremella-lotus-porridge",
     "title": "红枣银耳莲子粥",
     "category": "甜品轻食",
