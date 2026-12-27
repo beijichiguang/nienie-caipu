@@ -1,7 +1,7 @@
 {
   "name": "shiwei-recipe-book",
   "version": "1.0.0",
-  "description": "拾味集 — 轻量交互式家庭菜谱手账",
+  "description": "家禾万事兴 — 轻量交互式家庭菜谱手账",
   "private": true,
   "scripts": {
     "start": "node server.js",

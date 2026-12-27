@@ -129,5 +129,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.log(`拾味集菜谱应用已启动: http://localhost:${PORT}`);
+  console.log(`家禾万事兴菜谱应用已启动: http://localhost:${PORT}`);
 });
