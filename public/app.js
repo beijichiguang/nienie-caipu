@@ -59,6 +59,8 @@
     detailProgressText: document.getElementById('detail-progress-text'),
     detailTipBox: document.getElementById('detail-tip-box'),
     detailTip: document.getElementById('detail-tip'),
+    detailGallerySection: document.getElementById('detail-gallery-section'),
+    detailGallery: document.getElementById('detail-gallery'),
     // Shopping drawer
     shoppingDrawer: document.getElementById('shopping-drawer'),
     btnOpenShopping: document.getElementById('btn-open-shopping'),
@@ -250,6 +252,23 @@
       el.detailTipBox.hidden = false;
     } else {
       el.detailTipBox.hidden = true;
+    }
+
+    if (Array.isArray(recipe.gallery) && recipe.gallery.length > 0) {
+      el.detailGallery.innerHTML = recipe.gallery
+        .map(
+          (photo) => `
+          <figure class="gallery-card">
+            <img src="${photo.src}" alt="${escapeHtml(recipe.title)} - ${escapeHtml(photo.label)}" loading="lazy" decoding="async" />
+            <figcaption>${escapeHtml(photo.label)}</figcaption>
+          </figure>
+        `
+        )
+        .join('');
+      el.detailGallerySection.hidden = false;
+    } else {
+      el.detailGallery.innerHTML = '';
+      el.detailGallerySection.hidden = true;
     }
 
     renderDetailBody(recipe);
